@@ -16,5 +16,38 @@
 * `has_many reviews`
 * `has_many bookings`
 
+## `Bookings`
 
+| Column Name  | Data Type | Details                        |
+|--------------|-----------|--------------------------------|
+| `id`         | integer   | not null, primary key          |
+| `user_id`    | integer   | not null, indexed, foreign_key |
+| `spot_id`    | integer   | not null, indexed, foreign_key |
+| `created_at` | datetime  | not null                       |
+| `updated_at` | datetime  | not null                       |
 
+* `user_id` references `Users`
+* `spot_id` references `Spots`
+* indexed on `user_id`
+* indexed on `spot_id`
+* `belongs_to user`
+* `belongs_to spot`
+
+## `Reviews`
+
+| Column Name   | Data Type | Details                        |
+|---------------|-----------|--------------------------------|
+| `id`          | integer   | not null, primary key          |
+| `body`        | string    | not null                       |
+| `star_rating` | integer   | not null                       |
+| `author_id`   | integer   | not null, indexed, foreign_key |
+| `spot_id`     | integer   | not null, indexed, foreign_key |
+| `created_at`  | datetime  | not null                       |
+| `updated_at`  | datetime  | not null                       |
+
+* `author_id` references `Users`
+* `spot_id` references `Spots`
+* indexed on `author_id`
+* indexed on `spot_id`
+* `belongs_to author`
+* `belongs_to spot`
