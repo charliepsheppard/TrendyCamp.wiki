@@ -51,3 +51,22 @@
 * indexed on `spot_id`
 * `belongs_to author`
 * `belongs_to spot`
+
+## `Spots`
+
+| Column Name   | Data Type | Details                        |
+|---------------|-----------|--------------------------------|
+| `id`          | integer   | not null, primary key          |
+| `description` | string    | not null                       |
+| `amenities`   | string    | not null                       |
+| `type`        | string    | not null                       |
+| `img_url`     | string    | not null                       |
+| `rating`      | integer   | not null                       |
+| `reviewer_id` | integer   | not null, indexed, foreign_key |
+| `created_at`  | datetime  | not null                       |
+| `updated_at`  | datetime  | not null                       |
+
+* `reviewer_id` references `Users`
+* indexed on `reviewer_id`
+* `has_many bookings`
+* `has_many reviews` 
