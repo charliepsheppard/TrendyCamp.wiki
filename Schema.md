@@ -1,6 +1,6 @@
 # Postgres Database Schema
 
-### `Users`
+## `Users`
 
 | Column Name       | Data Type | Details                   |
 |-------------------|-----------|---------------------------|
@@ -10,6 +10,11 @@
 | `session_token`   | string    | not null, indexed, unique |
 | `created_at`      | datetime  | not null                  |
 | `updated_at`      | datetime  | not null                  |
+
+* indexed on `email, unique: true`
+* indexed on `session_token, unique: true`
+* `has_many reviews`
+* `has_many bookings`
 
 
 
