@@ -1,5 +1,7 @@
 ```javascript
-entities: {
-  
+{
+  entities: {
+    
+  }
 }
 ```
